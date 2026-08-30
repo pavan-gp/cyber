@@ -1,0 +1,43 @@
+# ==============================================================================
+# k8s/istio-service-mesh.yaml - Strict mTLS & Layer 7 Authorization Policies
+# ==============================================================================
+
+# 1. Global STRICT mTLS Enforcement for Teaching Namespace
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default-strict-mtls
+  namespace: teaching-apps
+spec:
+  mtls:
+    mode: STRICT
+---
+# 2. Global STRICT mTLS Enforcement for Research Namespace
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default-strict-mtls-research
+  namespace: research-repos
+spec:
+  mtls:
+    mode: STRICT
+---
+# 3. L7 AuthorizationPolicy: Frontend can only call Backend on specific HTTP paths
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-frontend-to-backend-api
+  namespace: teaching-apps
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/tier: backend-api
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["cluster.local/ns/teaching-apps/sa/teaching-frontend-sa"]
+    to:
+    - operation:
+        methods: ["GET", "POST"]
+        paths: ["/api/v1/courses*", "/api/v1/grades*"]

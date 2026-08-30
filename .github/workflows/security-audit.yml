@@ -1,0 +1,41 @@
+name: Cisco Cyber Security CI/CD Compliance Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  security-audit:
+    name: Zero-Trust Posture & IaC Security Scans
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Cisco Zero-Trust Architecture Audit Script
+        run: |
+          python3 scripts/audit_security_posture.py
+
+      - name: Run Checkov IaC Static Security Analysis
+        uses: bridgecrewio/checkov-action@master
+        with:
+          framework: terraform,kubernetes
+          output_format: cli
+          soft_fail: false
+
+      - name: Run Trivy Vulnerability & Misconfiguration Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          hide-progress: false
+          format: 'table'
+          exit-code: '0'
+          severity: 'CRITICAL,HIGH'

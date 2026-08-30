@@ -1,0 +1,123 @@
+# ==============================================================================
+# k8s/calico-network-policies.yaml
+# Cisco Cyber Security Virtual Internship 2026 - Pod Microsegmentation
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Global Default-Deny for Teaching Apps Namespace
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all-teaching
+  namespace: teaching-apps
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+# ------------------------------------------------------------------------------
+# 2. Allow Ingress ALB to Frontend Pods ONLY
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-to-frontend
+  namespace: teaching-apps
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/tier: frontend
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 10.100.1.0/24 # Ingress ALB Subnet
+    ports:
+    - protocol: TCP
+      port: 8080
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/tier: backend-api
+    ports:
+    - protocol: TCP
+      port: 8443
+---
+# ------------------------------------------------------------------------------
+# 3. Allow Backend API to Isolated Database Tier ONLY
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-backend-to-db
+  namespace: teaching-apps
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/tier: backend-api
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/tier: frontend
+    ports:
+    - protocol: TCP
+      port: 8443
+  egress:
+  - to:
+    - ipBlock:
+        cidr: 10.100.20.0/24 # Isolated Database Subnet
+    ports:
+    - protocol: TCP
+      port: 5432
+---
+# ------------------------------------------------------------------------------
+# 4. Strict Isolation for Research Repos Namespace
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-research
+  namespace: research-repos
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ztna-ingress-research
+  namespace: research-repos
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/tier: research-api
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 10.0.1.0/24 # Hub Cisco ZTNA Broker Subnet
+    - ipBlock:
+        cidr: 10.0.2.0/24
+    ports:
+    - protocol: TCP
+      port: 443
+  egress:
+  - to:
+    - ipBlock:
+        cidr: 172.16.50.0/24 # On-Premises Private Storage
+    ports:
+    - protocol: TCP
+      port: 443

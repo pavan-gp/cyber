@@ -1,0 +1,35 @@
+# ==============================================================================
+# k8s/cilium-ebpf-policies.yaml - eBPF-Powered Kernel-Level L7 Micro-segmentation
+# ==============================================================================
+
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: "cilium-l7-research-protection"
+  namespace: "research-repos"
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/tier: research-api
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: research-repos
+        app.kubernetes.io/tier: ztna-proxy
+    toPorts:
+    - ports:
+      - port: "443"
+        protocol: TCP
+      rules:
+        http:
+        - method: "GET"
+          path: "/v1/datasets/.*"
+        - method: "POST"
+          path: "/v1/datasets/upload"
+  egress:
+  - toCIDR:
+    - 172.16.50.0/24 # On-prem storage cluster via Direct Connect
+    toPorts:
+    - ports:
+      - port: "443"
+        protocol: TCP

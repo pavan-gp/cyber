@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco Cyber Security Lab - Zero-Trust Hybrid Cloud Architecture</title>
+    <meta name="description" content="Master Zero-Trust Hybrid Data Center and Multi-Cloud Security Simulator for Cisco Virtual Internship 2026.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="logo-badge">CISCO</div>
+            <div class="brand-text">
+                <h1>Hybrid Cloud SecOps & Architecture Lab</h1>
+                <span class="sub-badge">Master Zero-Trust Simulator & Defense Platform • Virtual Internship 2026</span>
+            </div>
+        </div>
+        <div class="nav-status">
+            <button class="btn-export" id="btn-export-report">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export Executive Report
+            </button>
+            <div class="status-indicator online">
+                <span class="pulse-dot"></span>
+                <span>System Status: 100% SECURE</span>
+            </div>
+            <div class="mode-tag">Zero-Trust Active (Grade A++)</div>
+        </div>
+    </header>
+
+    <!-- Main Container Layout -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation & Control Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Lab Modules</h3>
+                <nav class="nav-menu">
+                    <button class="nav-tab active" data-tab="topology-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        Hybrid Topology
+                    </button>
+                    <button class="nav-tab" data-tab="packet-tracer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Live Packet Tracer
+                    </button>
+                    <button class="nav-tab" data-tab="attack-sim">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        Attack Simulator
+                    </button>
+                    <button class="nav-tab" data-tab="xdr-threat-hunting">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Cisco XDR Threat Hunter
+                    </button>
+                    <button class="nav-tab" data-tab="iam-evaluator">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        IAM & ZTNA Policy Engine
+                    </button>
+                    <button class="nav-tab" data-tab="iac-viewer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Terraform & K8s Manifests
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Quick Attack Triggers -->
+            <div class="sidebar-section quick-attacks">
+                <h3>Quick Threat Scenarios</h3>
+                <div class="attack-btn-group">
+                    <button class="btn-attack" id="btn-attack-lateral">
+                        <span class="attack-icon">⚡</span>
+                        <div class="btn-text">
+                            <strong>Lateral Movement Attempt</strong>
+                            <small>Teaching Pod &rarr; Research DB</small>
+                        </div>
+                    </button>
+                    <button class="btn-attack" id="btn-attack-posture">
+                        <span class="attack-icon">💻</span>
+                        <div class="btn-text">
+                            <strong>Insecure Faculty Device</strong>
+                            <small>Unpatched OS / Disabled EDR</small>
+                        </div>
+                    </button>
+                    <button class="btn-attack" id="btn-attack-exfil">
+                        <span class="attack-icon">📤</span>
+                        <div class="btn-text">
+                            <strong>S3 Data Exfiltration</strong>
+                            <small>Bypassing VPC Endpoint</small>
+                        </div>
+                    </button>
+                    <button class="btn-attack" id="btn-attack-podroot">
+                        <span class="attack-icon">🛡️</span>
+                        <div class="btn-text">
+                            <strong>Privileged Pod Breakout</strong>
+                            <small>HostPath Mount & Root Esc</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Security Metrics -->
+            <div class="sidebar-section metrics-box">
+                <h3>Active Defense Status</h3>
+                <div class="metric-row">
+                    <span>Direct Connect Status:</span>
+                    <strong class="text-green">10G Active (MACsec)</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Cisco FTD Inspection:</span>
+                    <strong class="text-cyan">Snort 3 IPS Active</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Istio Service Mesh:</span>
+                    <strong class="text-green">STRICT mTLS (100%)</strong>
+                </div>
+                <div class="metric-row">
+                    <span>eBPF Kernel Filter:</span>
+                    <strong class="text-cyan">Cilium L7 Active</strong>
+                </div>
+                <div class="metric-row">
+                    <span>ZTNA MFA Mode:</span>
+                    <strong class="text-cyan">Duo FIDO2 Required</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- TAB 1: HYBRID TOPOLOGY VISUALIZER -->
+            <section id="topology-view" class="tab-pane active">
+                <div class="pane-header">
+                    <h2>Enterprise Hybrid Multi-Cloud Architecture Map</h2>
+                    <p>Live interactive visualization of the Cisco ACI Private Data Center, AWS Transit Hub, Spoke VPCs, and Faculty ZTNA edge.</p>
+                </div>
+
+                <div class="topology-canvas-wrapper">
+                    <div class="topology-grid">
+                        
+                        <!-- Zone 1: Faculty / Remote Edge -->
+                        <div class="topo-zone" id="zone-faculty">
+                            <div class="zone-header">
+                                <span class="zone-badge ztna">ZTNA Edge</span>
+                                <h4>Faculty & Remote Access</h4>
+                            </div>
+                            <div class="zone-body">
+                                <div class="node-card" id="node-faculty-workstation">
+                                    <div class="node-icon">💻</div>
+                                    <div class="node-info">
+                                        <strong>Faculty Laptop</strong>
+                                        <span>Cisco Secure Client</span>
+                                    </div>
+                                </div>
+                                <div class="node-card" id="node-duo-broker">
+                                    <div class="node-icon">🔐</div>
+                                    <div class="node-info">
+                                        <strong>Cisco Duo / IdP</strong>
+                                        <span>FIDO2 MFA + Posture</span>
+                                    </div>
+                                </div>
+                                <div class="node-card" id="node-ztna-gateway">
+                                    <div class="node-icon">🌐</div>
+                                    <div class="node-info">
+                                        <strong>ZTNA App Broker</strong>
+                                        <span>Micro-tunnel Proxy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Zone 2: AWS Transit & Inspection Hub -->
+                        <div class="topo-zone" id="zone-transit">
+                            <div class="zone-header">
+                                <span class="zone-badge hub">Central Hub</span>
+                                <h4>AWS Transit & Inspection Hub VPC</h4>
+                            </div>
+                            <div class="zone-body">
+                                <div class="node-card" id="node-tgw">
+                                    <div class="node-icon">🔀</div>
+                                    <div class="node-info">
+                                        <strong>Transit Gateway (TGW)</strong>
+                                        <span>Isolated Route Tables</span>
+                                    </div>
+                                </div>
+                                <div class="node-card highlight" id="node-cisco-ftd">
+                                    <div class="node-icon">🛡️</div>
+                                    <div class="node-info">
+                                        <strong>Cisco Secure Firewall</strong>
+                                        <span>FTD Pool + GWLB + DPI</span>
+                                    </div>
+                                </div>
+                                <div class="node-card" id="node-waf">
+                                    <div class="node-icon">🧱</div>
+                                    <div class="node-info">
+                                        <strong>AWS WAFv2 & Shield</strong>
+                                        <span>L7 Ingress & OWASP Rules</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Zone 3: Spoke VPCs (Teaching & Research) -->
+                        <div class="topo-zone" id="zone-spokes">
+                            <div class="zone-header">
+                                <span class="zone-badge cloud">Spoke VPCs</span>
+                                <h4>Segmented Application Workloads</h4>
+                            </div>
+                            <div class="zone-body">
+                                <!-- Spoke 1 -->
+                                <div class="spoke-box" id="spoke-teaching">
+                                    <div class="spoke-title">Teaching Tools VPC (`10.100.0.0/16`)</div>
+                                    <div class="spoke-nodes">
+                                        <div class="node-card small" id="node-teaching-app">
+                                            <div class="node-icon">🎓</div>
+                                            <div class="node-info">
+                                                <strong>Teaching Pods</strong>
+                                                <span>EKS (Istio mTLS)</span>
+                                            </div>
+                                        </div>
+                                        <div class="node-card small" id="node-teaching-db">
+                                            <div class="node-icon">🗄️</div>
+                                            <div class="node-info">
+                                                <strong>Aurora PostgreSQL</strong>
+                                                <span>Isolated Subnet</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Spoke 2 -->
+                                <div class="spoke-box" id="spoke-research">
+                                    <div class="spoke-title">Research Repositories VPC (`10.200.0.0/16`)</div>
+                                    <div class="spoke-nodes">
+                                        <div class="node-card small" id="node-research-app">
+                                            <div class="node-icon">🔬</div>
+                                            <div class="node-info">
+                                                <strong>Research Workload</strong>
+                                                <span>EKS (Cilium eBPF + IRSA)</span>
+                                            </div>
+                                        </div>
+                                        <div class="node-card small" id="node-research-vault">
+                                            <div class="node-icon">📦</div>
+                                            <div class="node-info">
+                                                <strong>Encrypted S3 Vault</strong>
+                                                <span>KMS CMK + WORM Logs</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Zone 4: On-Premises Data Center -->
+                        <div class="topo-zone" id="zone-onprem">
+                            <div class="zone-header">
+                                <span class="zone-badge onprem">Private DC</span>
+                                <h4>On-Premises Data Center (Campus)</h4>
+                            </div>
+                            <div class="zone-body">
+                                <div class="node-card" id="node-cisco-edge">
+                                    <div class="node-icon">⚡</div>
+                                    <div class="node-info">
+                                        <strong>Cisco ASR 1000 + FTD</strong>
+                                        <span>Direct Connect / IPsec Router</span>
+                                    </div>
+                                </div>
+                                <div class="node-card" id="node-openshift">
+                                    <div class="node-icon">☸️</div>
+                                    <div class="node-info">
+                                        <strong>Red Hat OpenShift</strong>
+                                        <span>Private Container Fabric</span>
+                                    </div>
+                                </div>
+                                <div class="node-card" id="node-onprem-storage">
+                                    <div class="node-icon">💾</div>
+                                    <div class="node-info">
+                                        <strong>Enterprise SAN Storage</strong>
+                                        <span>Active Directory & Core DB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Live Packet Trace Console -->
+                <div class="live-console">
+                    <div class="console-header">
+                        <span class="console-title">
+                            <span class="terminal-prompt">&gt;</span> Live Security Inspection & Telemetry Log
+                        </span>
+                        <button class="btn-clear" id="btn-clear-logs">Clear Logs</button>
+                    </div>
+                    <div class="console-body" id="packet-logs">
+                        <div class="log-entry info"><span class="timestamp">[SYSTEM]</span> Zero-Trust Hybrid Datacenter telemetry online. Ready for packet inspection.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ANIMATED PACKET TRACER & FLOW ANIMATOR -->
+            <section id="packet-tracer" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Live Animated Packet Tracer & DPI Inspector</h2>
+                    <p>Transmit test packets across the hybrid network to observe encapsulation, inspection, and mTLS handshakes in real-time.</p>
+                </div>
+
+                <div class="tracer-layout">
+                    <div class="card tracer-controls-card">
+                        <h3>Packet Generator & Path Selector</h3>
+                        <div class="form-group">
+                            <label>Packet Flow Path:</label>
+                            <select id="tracer-path-select" class="form-control">
+                                <option value="faculty-to-research">Faculty Laptop &rarr; ZTNA &rarr; TGW &rarr; Cisco FTD &rarr; Research Workload</option>
+                                <option value="student-to-lms">Student Browser &rarr; CloudFront/WAF &rarr; ALB &rarr; EKS Pod &rarr; Aurora DB</option>
+                                <option value="hybrid-cloud-sync">Research Pod (Cloud) &rarr; TGW &rarr; Direct Connect (MACsec) &rarr; On-Prem SAN</option>
+                            </select>
+                        </div>
+                        <div class="tracer-btn-row">
+                            <button class="btn-primary" id="btn-inject-packet">🚀 Inject Live Packet</button>
+                            <button class="btn-secondary" id="btn-reset-tracer">Reset Flow</button>
+                        </div>
+                    </div>
+
+                    <div class="card tracer-canvas-card">
+                        <h3>Interactive Packet Flow Visualization</h3>
+                        <canvas id="packet-flow-canvas" width="750" height="260"></canvas>
+                        <div class="packet-step-box" id="packet-step-info">
+                            <strong>Packet Status:</strong> Ready for injection.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ATTACK SIMULATION LAB -->
+            <section id="attack-sim" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Interactive Attack Simulator & Blast Radius Mitigation</h2>
+                    <p>Execute simulated threat vectors to test multi-layered perimeter, network policy, and IAM defense mechanisms.</p>
+                </div>
+
+                <div class="sim-grid">
+                    <!-- Scenario Selector -->
+                    <div class="card sim-controls">
+                        <h3>Select Threat Scenario</h3>
+                        
+                        <div class="sim-option">
+                            <label><input type="radio" name="attack-scenario" value="lateral-db" checked> <strong>Scenario 1:</strong> Lateral Movement to Database</label>
+                            <p>Attacker exploits vulnerability in Teaching Frontend Pod to directly query the isolated Aurora Database on port 5432.</p>
+                        </div>
+
+                        <div class="sim-option">
+                            <label><input type="radio" name="attack-scenario" value="spoke-to-spoke"> <strong>Scenario 2:</strong> Cross-VPC Pivot (Teaching to Research)</label>
+                            <p>Attacker in Teaching VPC attempts to scan and access confidential Research Repositories in Spoke 2.</p>
+                        </div>
+
+                        <div class="sim-option">
+                            <label><input type="radio" name="attack-scenario" value="faculty-unpatched"> <strong>Scenario 3:</strong> Faculty Device Posture Failure</label>
+                            <p>Faculty member attempts remote login from personal, unpatched laptop with disabled firewall and outdated antivirus.</p>
+                        </div>
+
+                        <div class="sim-option">
+                            <label><input type="radio" name="attack-scenario" value="stolen-creds"> <strong>Scenario 4:</strong> Static AWS Credential Exfiltration</label>
+                            <p>Compromised pod attempts to use hardcoded AWS Access Keys instead of dynamic Workload Identity (IRSA).</p>
+                        </div>
+
+                        <div class="sim-option">
+                            <label><input type="radio" name="attack-scenario" value="root-breakout"> <strong>Scenario 5:</strong> Container Root Privilege Escalation</label>
+                            <p>Malicious container tries to mount `/var/run/docker.sock` and execute as UID 0 (root) on the EKS node.</p>
+                        </div>
+
+                        <button class="btn-primary" id="btn-run-simulation">🚀 Run Attack Simulation</button>
+                    </div>
+
+                    <!-- Defense Breakdown Output -->
+                    <div class="card sim-results">
+                        <h3>Defense In-Depth Mitigation Matrix</h3>
+                        <div id="sim-trace-flow" class="trace-flow-container">
+                            <div class="empty-state">Select a scenario and click <strong>Run Attack Simulation</strong> to view real-time multi-tier containment.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CISCO XDR THREAT HUNTER & INCIDENT RESPONSE -->
+            <section id="xdr-threat-hunting" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Cisco XDR Threat Hunting & Automated Response</h2>
+                    <p>Live search query console across VPC Flow Logs, Cisco FTD Snort alerts, Duo auth logs, and automated remediation triggers.</p>
+                </div>
+
+                <div class="xdr-grid">
+                    <div class="card xdr-search-card">
+                        <h3>Cisco XDR Telemetry Query Bar</h3>
+                        <div class="search-bar-row">
+                            <input type="text" id="xdr-query-input" class="form-control font-mono" value="search action='DROP' proto='TCP' severity='CRITICAL'">
+                            <button class="btn-primary" id="btn-run-xdr-search">Search</button>
+                        </div>
+                        <div class="query-suggestions">
+                            <span>Suggestions:</span>
+                            <button class="badge-filter" data-query="search action='DROP'">Blocked Traffic</button>
+                            <button class="badge-filter" data-query="search proto='GENEVE'">GWLB Encapsulation</button>
+                            <button class="badge-filter" data-query="search event='DUO_DENIED'">Duo Posture Violations</button>
+                            <button class="badge-filter" data-query="search sid='100492'">Snort Lateral Probes</button>
+                        </div>
+                        
+                        <div class="xdr-results-table-wrap">
+                            <table class="xdr-table" id="xdr-results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Source IP / Pod</th>
+                                        <th>Destination</th>
+                                        <th>Action</th>
+                                        <th>Threat Signature</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10:44:12.102</td>
+                                        <td>10.100.12.45 (Teaching Pod)</td>
+                                        <td>10.100.20.10:5432</td>
+                                        <td><span class="layer-badge drop">DROP</span></td>
+                                        <td>Calico: Egress Policy Violation</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10:44:18.490</td>
+                                        <td>192.168.1.104 (Faculty Laptop)</td>
+                                        <td>ztna.cisco.internal</td>
+                                        <td><span class="layer-badge drop">DENY</span></td>
+                                        <td>Duo: Missing Endpoint EDR Agent</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10:44:25.820</td>
+                                        <td>10.100.12.45 (Teaching Pod)</td>
+                                        <td>10.200.10.20:443</td>
+                                        <td><span class="layer-badge drop">DROP</span></td>
+                                        <td>Cisco FTD Snort SID:100492 (Lateral Recon)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card xdr-response-card">
+                        <h3>Automated Incident Response Workflows</h3>
+                        <p class="section-subtext">Trigger instant automated remediation directly against the infrastructure.</p>
+                        <div class="action-btn-group">
+                            <button class="btn-action danger" id="btn-act-isolate-pod">
+                                <strong>🛑 Quarantine Compromised Pod</strong>
+                                <small>Cordon EKS Node & Evict Pod Replica</small>
+                            </button>
+                            <button class="btn-action warning" id="btn-act-revoke-iam">
+                                <strong>🔑 Revoke STS IAM Session Tokens</strong>
+                                <small>Invalidate Active Workload STS Credentials</small>
+                            </button>
+                            <button class="btn-action primary" id="btn-act-isolate-endpoint">
+                                <strong>🔒 Isolate Faculty Endpoint</strong>
+                                <small>Cisco Secure Client Device Quarantine</small>
+                            </button>
+                            <button class="btn-action success" id="btn-act-waf-block">
+                                <strong>🧱 Deploy Automated WAF IP Block</strong>
+                                <small>Add Offending IP to AWS WAFv2 Blocklist</small>
+                            </button>
+                        </div>
+                        <div id="remediation-status-box" class="remediation-box neutral">
+                            Awaiting remediation trigger...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: IAM & ZTNA POLICY ENGINE -->
+            <section id="iam-evaluator" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Zero-Trust IAM & Contextual Policy Engine</h2>
+                    <p>Evaluate Attribute-Based Access Control (ABAC), Workload Identity (IRSA), and Cisco Duo MFA posture evaluations.</p>
+                </div>
+
+                <div class="iam-container">
+                    <div class="card iam-form-card">
+                        <h3>Policy Evaluation Test Bench</h3>
+                        <form id="iam-eval-form">
+                            <div class="form-group">
+                                <label for="iam-subject">Subject (Identity)</label>
+                                <select id="iam-subject" class="form-control">
+                                    <option value="faculty-alice">Prof. Alice (Faculty - Computer Science)</option>
+                                    <option value="student-bob">Bob (Undergraduate Student)</option>
+                                    <option value="pod-teaching">EKS ServiceAccount: `teaching-app-sa`</option>
+                                    <option value="pod-research">EKS ServiceAccount: `research-compute-sa`</option>
+                                    <option value="contractor-eve">Eve (External IT Contractor)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="iam-device-health">Device Health Posture (Cisco Duo Agent)</label>
+                                <select id="iam-device-health" class="form-control">
+                                    <option value="compliant">Compliant (Managed Device, Encrypted Disk, EDR Active, OS Patched)</option>
+                                    <option value="unpatched">Non-Compliant: Outdated OS / Vulnerable Kernel</option>
+                                    <option value="no-edr">Non-Compliant: Antivirus / EDR Disabled</option>
+                                    <option value="unknown">Unmanaged Personal Device</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="iam-mfa-type">Authentication Method</label>
+                                <select id="iam-mfa-type" class="form-control">
+                                    <option value="fido2">Phishing-Resistant FIDO2 / WebAuthn Hardware Key</option>
+                                    <option value="duo-push">Cisco Duo Verified Push (Number Matching)</option>
+                                    <option value="sms-otp">SMS OTP (Legacy / Insecure)</option>
+                                    <option value="password-only">Password Only (No MFA)</option>
+                                    <option value="irsa-jwt">Kubernetes OIDC Projected ServiceAccount Token</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="iam-resource">Target Resource</label>
+                                <select id="iam-resource" class="form-control">
+                                    <option value="research-repo">Confidential Research S3 Bucket (`arn:aws:s3:::university-research-vault`)</option>
+                                    <option value="lms-portal">Learning Management Portal (HTTPS)</option>
+                                    <option value="onprem-db">On-Premises Student Records DB (Oracle / SAN)</option>
+                                    <option value="k8s-api">EKS Cluster Control Plane (Kubernetes API `443`)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Evaluate Access Policy</button>
+                        </form>
+                    </div>
+
+                    <div class="card iam-result-card">
+                        <h3>Evaluation Verdict & Audit Trail</h3>
+                        <div id="iam-verdict-display">
+                            <div class="verdict-banner neutral">
+                                <span class="verdict-status">AWAITING EVALUATION</span>
+                                <p>Submit identity parameters on the left to test policy authorization rules.</p>
+                            </div>
+                        </div>
+                        <div class="iam-token-dump" id="iam-token-dump">
+                            <pre><code id="token-json">// Scoped JWT / STS Token payload will display here</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: IAC & MANIFEST VIEWER -->
+            <section id="iac-viewer" class="tab-pane">
+                <div class="pane-header">
+                    <h2>Infrastructure as Code (IaC) & Security Manifests</h2>
+                    <p>Production-ready Terraform configurations, Calico NetworkPolicies, and OPA Gatekeeper constraints generated for this architecture.</p>
+                </div>
+
+                <div class="iac-container">
+                    <div class="iac-tabs">
+                        <button class="iac-tab-btn active" data-file="tf-security-groups">security_groups.tf</button>
+                        <button class="iac-tab-btn" data-file="tf-transit-hub">vpc_transit_hub.tf</button>
+                        <button class="iac-tab-btn" data-file="tf-cisco-gwlb">cisco_ftd_gwlb.tf</button>
+                        <button class="iac-tab-btn" data-file="tf-waf">waf_shield.tf</button>
+                        <button class="iac-tab-btn" data-file="k8s-istio">istio-service-mesh.yaml</button>
+                        <button class="iac-tab-btn" data-file="k8s-cilium">cilium-ebpf-policies.yaml</button>
+                        <button class="iac-tab-btn" data-file="k8s-calico">calico-network-policies.yaml</button>
+                    </div>
+
+                    <div class="code-viewer-card">
+                        <div class="code-header">
+                            <span id="active-filename">terraform/security_groups.tf</span>
+                            <button class="btn-copy" id="btn-copy-code">Copy Code</button>
+                        </div>
+                        <pre><code id="code-display" class="language-terraform"></code></pre>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

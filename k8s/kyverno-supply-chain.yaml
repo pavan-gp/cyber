@@ -1,0 +1,46 @@
+# ==============================================================================
+# k8s/kyverno-supply-chain.yaml - Supply Chain Security & Image Verification
+# ==============================================================================
+
+# 1. Block containers using ':latest' tag or mutable tags
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+  - name: validate-image-tag
+    match:
+      any:
+      - resources:
+          kinds:
+          - Pod
+    validate:
+      message: "Using ':latest' tag is strictly prohibited. Use immutable semantic tags or SHA256 digest."
+      pattern:
+        spec:
+          containers:
+          - image: "!*:latest"
+---
+# 2. Enforce Image Source from Trusted Enterprise Registry Only
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registries
+spec:
+  validationFailureAction: Enforce
+  rules:
+  - name: validate-registries
+    match:
+      any:
+      - resources:
+          kinds:
+          - Pod
+    validate:
+      message: "Images must originate from approved private registry 'ccr.college.edu/*'."
+      pattern:
+        spec:
+          containers:
+          - image: "ccr.college.edu/*"

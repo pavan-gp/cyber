@@ -1,0 +1,78 @@
+# ==============================================================================
+# k8s/workloads.yaml - Hardened Microservice Workload Deployments
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Namespace Definitions
+# ------------------------------------------------------------------------------
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: teaching-apps
+  labels:
+    security.cisco.com/environment: production
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: research-repos
+  labels:
+    security.cisco.com/environment: confidential
+    pod-security.kubernetes.io/enforce: restricted
+---
+# ------------------------------------------------------------------------------
+# 2. ServiceAccount with IRSA Annotation for Research Compute
+# ------------------------------------------------------------------------------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: research-compute-sa
+  namespace: research-repos
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/EKSResearchWorkloadRole"
+---
+# ------------------------------------------------------------------------------
+# 3. Hardened Teaching Web App Deployment
+# ------------------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teaching-frontend
+  namespace: teaching-apps
+  labels:
+    app.kubernetes.io/tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/tier: frontend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/tier: frontend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: web-service
+        image: ccr.college.edu/apps/teaching-portal:v2.4.1
+        ports:
+        - containerPort: 8080
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
